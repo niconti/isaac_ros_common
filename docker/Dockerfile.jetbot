@@ -1,0 +1,10 @@
+ARG BASE_IMAGE=isaac_ros_dev-aarch64
+FROM ${BASE_IMAGE}
+
+# Update scripts
+RUN mkdir -p /usr/local/bin/scripts
+COPY scripts/*entrypoint.sh /usr/local/bin/scripts/
+RUN chmod +x /usr/local/bin/scripts/*.sh || true
+
+# Pypi
+RUN pip3 install Adafruit-MotorHAT
